@@ -2,6 +2,12 @@
 
 All notable changes to local_scormcompress are documented in this file.
 
+## 1.0.4 - 2026-12-05
+
+- Now supported on Moodle 4.1 to 5.3 (was 4.1 to 5.0). Moodle Plugin CI on GitHub runs on Moodle 4.5, 5.2 and 5.3 with PostgreSQL and MariaDB.
+- Moodle's code checker now passes with no errors or warnings: formatting tidied and language strings sorted into the order Moodle expects (no text changed). No change to what admins see.
+- Nothing to do after upgrading.
+
 ## 1.0.3 (2026-11-02)
 
 - Defer external-tool detection and version probes until the SCORM Compress settings page is opened.

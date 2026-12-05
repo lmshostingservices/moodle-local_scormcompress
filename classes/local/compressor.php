@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Orchestrates compression of a SCORM package: unpack, re-encode media, repack, replace, re-parse.
@@ -106,9 +106,19 @@ class compressor {
         // Respect an optional maximum package size guard.
         $maxpackagemb = (int)get_config('local_scormcompress', 'maxpackagemb');
         if ($maxpackagemb > 0 && $origsize > $maxpackagemb * 1024 * 1024) {
-            $this->write_log($scorm, $cmid, $courseid, $filename, $currenthash, null,
-                $origsize, $origsize, 0, self::STATUS_SKIPPED,
-                get_string('log_toolarge', 'local_scormcompress'));
+            $this->write_log(
+                $scorm,
+                $cmid,
+                $courseid,
+                $filename,
+                $currenthash,
+                null,
+                $origsize,
+                $origsize,
+                0,
+                self::STATUS_SKIPPED,
+                get_string('log_toolarge', 'local_scormcompress')
+            );
             return self::STATUS_SKIPPED;
         }
 
@@ -116,9 +126,19 @@ class compressor {
 
         // Bail early if no compression is even possible in this environment.
         if (!$this->any_backend_available($settings)) {
-            $this->write_log($scorm, $cmid, $courseid, $filename, $currenthash, null,
-                $origsize, $origsize, 0, self::STATUS_NOTOOLS,
-                get_string('log_notools', 'local_scormcompress'));
+            $this->write_log(
+                $scorm,
+                $cmid,
+                $courseid,
+                $filename,
+                $currenthash,
+                null,
+                $origsize,
+                $origsize,
+                0,
+                self::STATUS_NOTOOLS,
+                get_string('log_notools', 'local_scormcompress')
+            );
             return self::STATUS_NOTOOLS;
         }
 
@@ -126,11 +146,30 @@ class compressor {
         raise_memory_limit(MEMORY_HUGE);
 
         try {
-            return $this->run_pipeline($scorm, $cmid, $courseid, $file, $context, $settings,
-                $currenthash, $origsize);
+            return $this->run_pipeline(
+                $scorm,
+                $cmid,
+                $courseid,
+                $file,
+                $context,
+                $settings,
+                $currenthash,
+                $origsize
+            );
         } catch (\Throwable $e) {
-            $this->write_log($scorm, $cmid, $courseid, $filename, $currenthash, null,
-                $origsize, $origsize, 0, self::STATUS_ERROR, $e->getMessage());
+            $this->write_log(
+                $scorm,
+                $cmid,
+                $courseid,
+                $filename,
+                $currenthash,
+                null,
+                $origsize,
+                $origsize,
+                0,
+                self::STATUS_ERROR,
+                $e->getMessage()
+            );
             debugging('local_scormcompress: ' . $e->getMessage(), DEBUG_DEVELOPER);
             return self::STATUS_ERROR;
         }
@@ -149,8 +188,16 @@ class compressor {
      * @param int $origsize Original package size in bytes.
      * @return string A STATUS_* constant.
      */
-    protected function run_pipeline(stdClass $scorm, int $cmid, int $courseid, \stored_file $file,
-            \context $context, array $settings, string $currenthash, int $origsize): string {
+    protected function run_pipeline(
+        stdClass $scorm,
+        int $cmid,
+        int $courseid,
+        \stored_file $file,
+        \context $context,
+        array $settings,
+        string $currenthash,
+        int $origsize
+    ): string {
         global $DB;
 
         $filename = $file->get_filename();
@@ -163,36 +210,76 @@ class compressor {
 
         $packer = get_file_packer('application/zip');
         if ($packer->extract_to_pathname($sourcezip, $extractdir) === false) {
-            $this->write_log($scorm, $cmid, $courseid, $filename, $currenthash, null,
-                $origsize, $origsize, 0, self::STATUS_ERROR,
-                get_string('log_extractfailed', 'local_scormcompress'));
+            $this->write_log(
+                $scorm,
+                $cmid,
+                $courseid,
+                $filename,
+                $currenthash,
+                null,
+                $origsize,
+                $origsize,
+                0,
+                self::STATUS_ERROR,
+                get_string('log_extractfailed', 'local_scormcompress')
+            );
             return self::STATUS_ERROR;
         }
 
         $filesprocessed = $this->compress_tree($extractdir, $workdir, $settings);
 
         if ($filesprocessed === 0) {
-            $this->write_log($scorm, $cmid, $courseid, $filename, $currenthash, null,
-                $origsize, $origsize, 0, self::STATUS_SKIPPED,
-                get_string('log_nomedia', 'local_scormcompress'));
+            $this->write_log(
+                $scorm,
+                $cmid,
+                $courseid,
+                $filename,
+                $currenthash,
+                null,
+                $origsize,
+                $origsize,
+                0,
+                self::STATUS_SKIPPED,
+                get_string('log_nomedia', 'local_scormcompress')
+            );
             return self::STATUS_SKIPPED;
         }
 
         $newzip = $workdir . '/compressed.zip';
         $filelist = $this->build_file_list($extractdir);
         if ($packer->archive_to_pathname($filelist, $newzip) === false || !file_exists($newzip)) {
-            $this->write_log($scorm, $cmid, $courseid, $filename, $currenthash, null,
-                $origsize, $origsize, $filesprocessed, self::STATUS_ERROR,
-                get_string('log_repackfailed', 'local_scormcompress'));
+            $this->write_log(
+                $scorm,
+                $cmid,
+                $courseid,
+                $filename,
+                $currenthash,
+                null,
+                $origsize,
+                $origsize,
+                $filesprocessed,
+                self::STATUS_ERROR,
+                get_string('log_repackfailed', 'local_scormcompress')
+            );
             return self::STATUS_ERROR;
         }
 
         $newsize = (int)filesize($newzip);
         if ($newsize >= $origsize) {
             // The repackaged archive is not smaller; leave the original in place.
-            $this->write_log($scorm, $cmid, $courseid, $filename, $currenthash, null,
-                $origsize, $newsize, $filesprocessed, self::STATUS_NOGAIN,
-                get_string('log_nogain', 'local_scormcompress'));
+            $this->write_log(
+                $scorm,
+                $cmid,
+                $courseid,
+                $filename,
+                $currenthash,
+                null,
+                $origsize,
+                $newsize,
+                $filesprocessed,
+                self::STATUS_NOGAIN,
+                get_string('log_nogain', 'local_scormcompress')
+            );
             return self::STATUS_NOGAIN;
         }
 
@@ -222,8 +309,19 @@ class compressor {
             scorm_parse($fresh, false);
         }
 
-        $this->write_log($scorm, $cmid, $courseid, $filename, $currenthash, $newhash,
-            $origsize, $newsize, $filesprocessed, self::STATUS_SUCCESS, null);
+        $this->write_log(
+            $scorm,
+            $cmid,
+            $courseid,
+            $filename,
+            $currenthash,
+            $newhash,
+            $origsize,
+            $newsize,
+            $filesprocessed,
+            self::STATUS_SUCCESS,
+            null
+        );
 
         $this->prune_old_logs();
 
@@ -276,8 +374,10 @@ class compressor {
                 }
             } catch (\Throwable $e) {
                 $ok = false;
-                debugging('local_scormcompress: failed on ' . $path . ': ' . $e->getMessage(),
-                    DEBUG_DEVELOPER);
+                debugging(
+                    'local_scormcompress: failed on ' . $path . ': ' . $e->getMessage(),
+                    DEBUG_DEVELOPER
+                );
             }
 
             if ($ok && file_exists($tmpout) && filesize($tmpout) > 0 && filesize($tmpout) < $size) {
@@ -422,9 +522,19 @@ class compressor {
      * @param string $status A STATUS_* constant.
      * @param string|null $message Optional detail message.
      */
-    protected function write_log(stdClass $scorm, int $cmid, int $courseid, string $filename,
-            ?string $sourcehash, ?string $resulthash, int $origsize, int $newsize,
-            int $filesprocessed, string $status, ?string $message): void {
+    protected function write_log(
+        stdClass $scorm,
+        int $cmid,
+        int $courseid,
+        string $filename,
+        ?string $sourcehash,
+        ?string $resulthash,
+        int $origsize,
+        int $newsize,
+        int $filesprocessed,
+        string $status,
+        ?string $message
+    ): void {
         global $DB;
 
         $record = new stdClass();

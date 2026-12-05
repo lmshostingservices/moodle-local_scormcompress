@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Event observers that queue SCORM package compression.
@@ -38,11 +38,13 @@ class observer {
      * @param course_module_created $event The triggered event.
      */
     public static function course_module_created(course_module_created $event): void {
-        self::maybe_queue($event->other['modulename'] ?? '',
+        self::maybe_queue(
+            $event->other['modulename'] ?? '',
             (int)($event->other['instanceid'] ?? 0),
             (int)$event->objectid,
             (int)$event->courseid,
-            true);
+            true
+        );
     }
 
     /**
@@ -51,11 +53,13 @@ class observer {
      * @param course_module_updated $event The triggered event.
      */
     public static function course_module_updated(course_module_updated $event): void {
-        self::maybe_queue($event->other['modulename'] ?? '',
+        self::maybe_queue(
+            $event->other['modulename'] ?? '',
             (int)($event->other['instanceid'] ?? 0),
             (int)$event->objectid,
             (int)$event->courseid,
-            false);
+            false
+        );
     }
 
     /**
@@ -67,8 +71,13 @@ class observer {
      * @param int $courseid The course id.
      * @param bool $iscreate Whether this came from a create event.
      */
-    protected static function maybe_queue(string $modulename, int $scormid, int $cmid,
-            int $courseid, bool $iscreate): void {
+    protected static function maybe_queue(
+        string $modulename,
+        int $scormid,
+        int $cmid,
+        int $courseid,
+        bool $iscreate
+    ): void {
         if ($modulename !== 'scorm' || $scormid <= 0 || $cmid <= 0) {
             return;
         }

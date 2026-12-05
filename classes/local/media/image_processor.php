@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Image compression using ImageMagick with a GD fallback.
@@ -69,8 +69,13 @@ class image_processor {
      * @param int $maxdim Maximum width/height in pixels (0 = no limit).
      * @return bool
      */
-    protected static function compress_with_magick(string $magick, string $inpath, string $outpath,
-            int $quality, int $maxdim): bool {
+    protected static function compress_with_magick(
+        string $magick,
+        string $inpath,
+        string $outpath,
+        int $quality,
+        int $maxdim
+    ): bool {
         $args = [$magick, $inpath, '-auto-orient', '-strip'];
         if ($maxdim > 0) {
             // The trailing ">" only shrinks images larger than the geometry.
@@ -95,8 +100,13 @@ class image_processor {
      * @param int $maxdim Maximum width/height in pixels (0 = no limit).
      * @return bool
      */
-    protected static function compress_with_gd(string $inpath, string $outpath, string $ext,
-            int $quality, int $maxdim): bool {
+    protected static function compress_with_gd(
+        string $inpath,
+        string $outpath,
+        string $ext,
+        int $quality,
+        int $maxdim
+    ): bool {
         if (!function_exists('imagecreatetruecolor')) {
             return false;
         }

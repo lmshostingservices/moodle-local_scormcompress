@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Unit tests for local_scormcompress.
@@ -97,9 +97,14 @@ final class compressor_test extends \advanced_testcase {
         $img = imagecreatetruecolor(2000, 2000);
         for ($i = 0; $i < 6000; $i++) {
             $colour = imagecolorallocate($img, random_int(0, 255), random_int(0, 255), random_int(0, 255));
-            imagefilledrectangle($img,
-                random_int(0, 1999), random_int(0, 1999),
-                random_int(0, 1999), random_int(0, 1999), $colour);
+            imagefilledrectangle(
+                $img,
+                random_int(0, 1999),
+                random_int(0, 1999),
+                random_int(0, 1999),
+                random_int(0, 1999),
+                $colour
+            );
         }
         imagejpeg($img, $source, 100);
         imagedestroy($img);

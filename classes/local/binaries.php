@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Detection and execution of external media tools (ffmpeg, ffprobe, ImageMagick).
@@ -200,12 +200,18 @@ class binaries {
             $path = self::locate($tool);
             if ($path !== null) {
                 $version = self::version_line($path);
-                $label = get_string('toolstatus_found', 'local_scormcompress',
-                    (object)['tool' => s($tool), 'version' => s($version)]);
+                $label = get_string(
+                    'toolstatus_found',
+                    'local_scormcompress',
+                    (object)['tool' => s($tool), 'version' => s($version)]
+                );
                 $rows[] = \html_writer::div('✔ ' . $label, 'text-success');
             } else {
-                $rows[] = \html_writer::div('✘ ' . get_string('toolstatus_missing', 'local_scormcompress',
-                    s($tool)), 'text-danger');
+                $rows[] = \html_writer::div('✘ ' . get_string(
+                    'toolstatus_missing',
+                    'local_scormcompress',
+                    s($tool)
+                ), 'text-danger');
             }
         }
 
