@@ -49,6 +49,12 @@ class compress_scorm_task extends adhoc_task {
             return;
         }
 
+        // The plugin compresses packages once it is unlocked for this site (LMS Labs licence).
+        if (!\local_scormcompress\unlock_verifier::is_unlocked()) {
+            mtrace('SCORM Compress is locked: ' . \local_scormcompress\unlock_verifier::locked_message());
+            return;
+        }
+
         $compressor = new compressor();
         $compressor->process_scorm((int)$data->scormid, (int)$data->cmid, (int)($data->courseid ?? 0));
     }

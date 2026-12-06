@@ -89,6 +89,11 @@ class observer {
             return;
         }
 
+        // The plugin compresses packages once it is unlocked for this site (LMS Labs licence).
+        if (!\local_scormcompress\unlock_verifier::is_unlocked()) {
+            return;
+        }
+
         // When only compressing on creation, ignore later setting edits.
         $onupdate = get_config('local_scormcompress', 'processonupdate');
         if (!$iscreate && $onupdate !== false && !$onupdate) {

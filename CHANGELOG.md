@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 - 2026-12-06
+
+### Changed
+- **Licence check.** SCORM Compress now needs a one-time unlock for your site (50 LMS Labs credits), like the other LMS Labs paid plugins. Sites that already bought it unlock automatically once the LMS Labs Site ID and API key are entered (in LMS Labs Central Config or in the plugin's settings). Until then SCORM packages are not compressed, and the plugin's settings page explains how to unlock it.
+- New settings for the LMS Labs Site ID and API key, used when LMS Labs Central Config is not installed.
+
 All notable changes to local_scormcompress are documented in this file.
 
 ## 1.0.4 - 2026-12-05

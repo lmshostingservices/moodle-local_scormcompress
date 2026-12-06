@@ -38,6 +38,34 @@ if ($hassiteconfig) {
             $toolstatus = \local_scormcompress\local\binaries::status_html();
         }
 
+        // LMS Labs licence: say so on this plugin's own settings page while it is locked.
+        if (optional_param('section', '', PARAM_ALPHAEXT) === 'local_scormcompress') {
+            if (!\local_scormcompress\unlock_verifier::is_unlocked(true)) {
+                \local_scormcompress\unlock_verifier::show_unlock_notice();
+            }
+        }
+
+        $settings->add(new admin_setting_heading(
+            'local_scormcompress/apicredentials',
+            new lang_string('apicredentials', 'local_scormcompress'),
+            new lang_string('apicredentials_desc', 'local_scormcompress')
+        ));
+
+        $settings->add(new admin_setting_configtext(
+            'local_scormcompress/siteid',
+            new lang_string('siteid', 'local_scormcompress'),
+            new lang_string('siteid_desc', 'local_scormcompress'),
+            '',
+            PARAM_TEXT
+        ));
+
+        $settings->add(new admin_setting_configpasswordunmask(
+            'local_scormcompress/apikey',
+            new lang_string('apikey', 'local_scormcompress'),
+            new lang_string('apikey_desc', 'local_scormcompress'),
+            ''
+        ));
+
         // Master switch.
         $settings->add(new admin_setting_heading(
             'local_scormcompress/generalheading',
