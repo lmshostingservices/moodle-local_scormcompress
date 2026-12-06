@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6 - 2026-12-06
+
+### Changed
+- Packaging only: removed the old duplicate CHANGES.md (its history is already in this file) so the LMS Labs store accepts the release. Same code as 1.0.5.
+
 ## 1.0.5 - 2026-12-06
 
 ### Changed
